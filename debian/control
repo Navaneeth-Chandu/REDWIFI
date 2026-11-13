@@ -1,0 +1,40 @@
+Source: red-wifi
+Section: net
+Priority: optional
+Maintainer: Navaneeth Chandran <navaneeth3029@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               dh-python,
+               python3-all,
+               python3-setuptools,
+               python3-build,
+               python3-wheel
+Standards-Version: 4.6.2
+Homepage: https://github.com/Navaneeth-hacker/REDWIFI
+Vcs-Git: https://github.com/Navaneeth-hacker/REDWIFI.git
+Vcs-Browser: https://github.com/Navaneeth-hacker/REDWIFI
+
+Package: red-wifi
+Architecture: all
+Depends: ${misc:Depends},
+         ${python3:Depends},
+         python3-requests,
+         python3-netaddr,
+         python3-colorama,
+         aircrack-ng,
+         hashcat,
+         john,
+         iw
+Recommends: reaver,
+            pixiewps,
+            cowpatty,
+            hcxdumptool,
+            hcxtools,
+            tshark,
+            tcpdump
+Description: Professional WiFi Penetration Testing & Security Assessment Framework
+ Red WiFi is an automated 802.11 security auditing and penetration testing
+ framework designed for security researchers and authorized penetration
+ testers. It automates wireless spectrum scanning across 2.4GHz and 5GHz
+ bands, intelligent target exploitability ranking, 4-way handshake capture,
+ offline credential verification via Hashcat and John the Ripper, and
+ automated HTML security report generation.

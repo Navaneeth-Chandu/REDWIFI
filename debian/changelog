@@ -1,0 +1,6 @@
+red-wifi (2.0.0-1) unstable; urgency=medium
+
+  * Initial release for Debian and Kali Linux packaging.
+  * Packaged as an industry-ready WiFi security audit tool.
+
+ -- Navaneeth Chandran <navaneeth3029@gmail.com>  Fri, 13 Nov 2026 23:45:00 +0530

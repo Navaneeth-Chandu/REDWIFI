@@ -1,0 +1,55 @@
+name: Build Debian/Kali Package
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-deb:
+    name: Build .deb for Debian & Kali Linux
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install Debian Packaging Toolchain
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          debhelper \
+          dh-python \
+          python3-all \
+          python3-setuptools \
+          python3-wheel \
+          build-essential \
+          devscripts \
+          lintian
+
+    - name: Build Debian Package (.deb)
+      run: |
+        chmod +x debian/rules
+        dpkg-buildpackage -us -uc -b
+
+    - name: Run Lintian Validation
+      run: |
+        lintian ../red-wifi_*.deb || true
+
+    - name: Stage Artifacts
+      run: |
+        mkdir -p dist-deb
+        cp ../red-wifi_*.deb dist-deb/
+
+    - name: Upload .deb Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: red-wifi-debian-package
+        path: dist-deb/*.deb
