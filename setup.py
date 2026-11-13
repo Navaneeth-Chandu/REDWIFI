@@ -1,9 +1,9 @@
 """
 Red WiFi setup.py
-Package configuration for PyPI distribution.
+Package configuration and metadata for PyPI distribution.
 """
 
-from setuptools import setup, find_packages
+from setuptools import find_packages, setup
 
 with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
@@ -13,11 +13,12 @@ setup(
     version="2.0.0",
     author="Red WiFi Contributors",
     author_email="contact@redwifi.dev",
-    description="Professional WiFi Penetration Testing Framework",
+    description="Professional WiFi Penetration Testing & Security Assessment Framework",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/redwifi/red-wifi",
-    packages=find_packages(),
+    url="https://github.com/Navaneeth-hacker/REDWIFI",
+    packages=find_packages(include=["red_wifi", "red_wifi.*"]),
+    package_data={"red_wifi": ["py.typed"]},
     classifiers=[
         "Development Status :: 5 - Production/Stable",
         "Environment :: Console",
@@ -27,15 +28,17 @@ setup(
         "License :: OSI Approved :: MIT License",
         "Natural Language :: English",
         "Operating System :: POSIX :: Linux",
+        "Operating System :: Microsoft :: Windows",
+        "Operating System :: MacOS",
         "Programming Language :: Python :: 3",
         "Programming Language :: Python :: 3.8",
         "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
-        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
         "Topic :: Security",
         "Topic :: System :: Networking",
-        "Topic :: Communications",
     ],
     python_requires=">=3.8",
     install_requires=[
@@ -45,10 +48,12 @@ setup(
     ],
     extras_require={
         "dev": [
-            "pytest>=6.0",
-            "black>=21.0",
-            "flake8>=3.9",
-            "mypy>=0.9",
+            "pytest>=7.0.0",
+            "pytest-cov>=4.0.0",
+            "black>=23.0.0",
+            "flake8>=6.0.0",
+            "mypy>=1.0.0",
+            "bandit>=1.7.5",
         ],
     },
     entry_points={

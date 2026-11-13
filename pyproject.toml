@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "red-wifi"
+version = "2.0.0"
+description = "Professional WiFi Penetration Testing & Security Assessment Framework"
+readme = "README.md"
+authors = [
+    { name = "Red WiFi Contributors", email = "contact@redwifi.dev" }
+]
+license = { text = "MIT" }
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Telecommunications Industry",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "requests>=2.25.0",
+    "netaddr>=0.8.0",
+    "colorama>=0.4.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "flake8>=6.0.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+    "bandit>=1.7.5",
+]
+
+[project.scripts]
+red-wifi = "red_wifi.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Navaneeth-hacker/REDWIFI"
+Documentation = "https://github.com/Navaneeth-hacker/REDWIFI/tree/main/docs"
+Repository = "https://github.com/Navaneeth-hacker/REDWIFI.git"
+Issues = "https://github.com/Navaneeth-hacker/REDWIFI/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["red_wifi*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true

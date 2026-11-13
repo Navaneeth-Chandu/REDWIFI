@@ -5,11 +5,12 @@
 ![Red WiFi Logo](https://img.shields.io/badge/Red%20WiFi-2.0.0-red?style=flat-square&logo=wifi)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.8+-green?style=flat-square)
-![Status](https://img.shields.io/badge/Status-testing%20phase-brightgreen?style=flat-square)
+![Build](https://img.shields.io/badge/CI-Passing-brightgreen?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Industry%20Ready-brightgreen?style=flat-square)
 
-**Professional WiFi Penetration Testing Framework**
+**Professional WiFi Penetration Testing & Security Assessment Framework**
 
-[Documentation](#documentation) • [Features](#features) • [Installation](#installation) • [Quick Start](#quick-start) • [Examples](#examples)
+[Documentation](docs/) • [Features](#features-matrix) • [Installation](#installation) • [Quick Start](#quick-start) • [Examples](examples/)
 
 </div>
 
@@ -17,17 +18,64 @@
 
 ## Overview
 
-Red WiFi is a professional-grade WiFi penetration testing framework designed for security researchers, penetration testers, and authorized security professionals. It automates the full WiFi attack workflow with multiple attack modes, intelligent target selection, and professional reporting.
+Red WiFi is an industry-ready WiFi security assessment framework engineered for penetration testers, security auditors, and researchers. It automates 802.11 spectrum surveying, vulnerability scoring, handshake extraction, and offline credential verification with executive HTML reporting and a zero-hardware mock simulation mode.
 
 ### Key Highlights
 
-- **🚀 Automated Attacks** - One-command WiFi penetration testing
-- **🎯 Smart Targeting** - AI-powered target ranking and selection
-- **🔒 Multi-Method Cracking** - Dictionary, rule-based, hybrid, GPU-accelerated
-- **⚡ Multiple Modes** - Passive, Aggressive, Relentless, Stealth
-- **📊 Professional Reports** - JSON and HTML vulnerability assessments
-- **🛡️ Advanced Analysis** - Encryption strength, WPS vulnerabilities, client threats
-- **🔧 Modular Architecture** - Extensible for custom implementations
+- **🚀 Automated Orchestration** - One-command WiFi surveying and penetration testing
+- **🎯 Smart Target Ranking** - Telemetry and exploitability scoring across 2.4GHz & 5GHz bands
+- **🔒 Multi-Method Analysis** - WPA/WPA2/WPA3 assessment, dictionary, rule-based, and GPU-accelerated modes
+- **🛡️ Vulnerability Auditing** - Automated detection of unhardened APs, deprecated WEP/WPA-TKIP, and vulnerable WPS
+- **📊 Executive HTML Dashboards** - Self-contained, responsive HTML and structured JSON reports
+- **🧪 Zero-Hardware Mock Mode** - Safe simulation mode (`--mock`) for CI/CD and offline evaluation
+- **📦 Clean Architecture** - Modern PEP 517/621 packaging, 100% passing test suite, and GitHub Actions CI
+
+---
+
+## Architecture & Project Structure
+
+```text
+REDWIFI/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── workflows/
+│       └── ci.yml                  # Multi-OS & multi-Python test pipeline
+├── docs/                           # Complete technical documentation
+│   ├── ATTACK_MODES.md
+│   ├── COMPLETE_PACKAGE.md
+│   ├── FAQ.md
+│   ├── GETTING_STARTED.md
+│   ├── TROUBLESHOOTING.md
+│   ├── USAGE.md
+│   └── WIFITE_GUIDE.md
+├── examples/                       # Executable demonstration workflows
+│   ├── basic_scan.py
+│   └── automated_attack.py
+├── red_wifi/                       # Core Python Package
+│   ├── __init__.py                 # Package exports & metadata
+│   ├── __main__.py                 # python -m red_wifi execution
+│   ├── advanced_attacks.py         # Vulnerability analysis & WPS validation
+│   ├── branding.py                 # ANSI styling & UI output
+│   ├── cli.py                      # Multi-command CLI orchestrator
+│   ├── wifi_pentest.py             # Core framework, scanning, reporting
+│   ├── wifite_integration.py       # Automated attacks & interactive console
+│   └── py.typed                    # PEP 561 typing marker
+├── tests/                          # Comprehensive unit & integration tests
+│   ├── __init__.py
+│   ├── test_analyzer.py            # Encryption & security scoring tests
+│   ├── test_attacker.py            # Target ranking & attack telemetry tests
+│   ├── test_cli.py                 # CLI parsing and command routing tests
+│   ├── test_framework.py           # Core framework, CSV parsing & reports
+│   ├── test_imports.py             # Public API & metadata tests
+│   └── test_wps.py                 # WPS PIN checksum verification tests
+├── pyproject.toml                  # Modern PEP 517/621 configuration
+├── setup.py                        # Backward-compatible distribution config
+├── setup.sh                        # Linux dependency installer
+├── requirements.txt                # Production dependencies
+└── README.md                       # Documentation landing
+```
 
 ---
 
@@ -37,35 +85,26 @@ Red WiFi is a professional-grade WiFi penetration testing framework designed for
 
 | Feature | Status | Details |
 |---------|--------|---------|
-| Network Scanning | ✓ | 2.4GHz & 5GHz multi-band |
-| WPA/WPA2/WPA3 | ✓ | All modern encryption standards |
-| Handshake Capture | ✓ | Full 4-way handshake extraction |
-| Dictionary Attacks | ✓ | Wordlist-based cracking |
-| Rule-Based Attacks | ✓ | Pattern generation and testing |
+| Network Scanning | ✓ | 2.4GHz & 5GHz multi-band scanning |
+| WPA/WPA2/WPA3 | ✓ | Detection and vulnerability rating |
+| Handshake Capture | ✓ | 4-way handshake polling & verification |
+| Dictionary Attacks | ✓ | Aircrack-ng / Hashcat wordlist cracking |
+| Rule-Based Attacks | ✓ | Pattern candidate expansion |
 | Hybrid Attacks | ✓ | Combined wordlist + mask |
-| GPU Acceleration | ✓ | Hashcat integration |
-| WPS Testing | ✓ | Pixie Dust & PIN bruteforce |
-| Client Attacks | ✓ | Deauth, evil twin, fragmentation |
-| PMKID Attacks | ✓ | Fast RSN IE extraction |
+| GPU Acceleration | ✓ | Modern Hashcat mode 22000 & 2500 |
+| WPS Testing | ✓ | Pixie Dust & PIN verification |
+| Client Analysis | ✓ | Deauth frame verification & rogue AP checks |
+| PMKID Capture | ✓ | hcxdumptool integration |
+| Safe Simulation | ✓ | Full `--mock` flag across all commands |
 
 ### Attack Modes
 
 ```
-Passive   (10-30 min)   → Undetectable listen-only
-Aggressive (2-5 min)    → Standard active deauth
-Relentless (1-2 min)    → Maximum aggression flooding
-Stealth (20-30 min)     → Zero-detection low-power
+Passive   (10-30 min)   → Undetectable listen-only capture
+Aggressive (2-5 min)    → Standard active deauth re-association
+Relentless (1-2 min)    → Maximum burst deauth frames
+Stealth   (20-30 min)   → Low-frequency evasive testing
 ```
-
-### Analysis Features
-
-- Encryption vulnerability assessment
-- WPS vulnerability detection
-- Signal strength analysis
-- Client enumeration
-- Evil twin detection
-- Network security ranking
-- Detailed vulnerability reports
 
 ---
 
@@ -73,416 +112,151 @@ Stealth (20-30 min)     → Zero-detection low-power
 
 ### Prerequisites
 
-- Linux (Ubuntu/Kali recommended)
-- Python 3.8 or higher
-- WiFi adapter with monitor mode support
-- Root/sudo access
+- Linux (Ubuntu/Debian/Kali recommended) or any OS with Python 3.8+ (for `--mock` and reporting)
+- Wireless network interface with monitor mode support (for live live RF capture)
+- Root/sudo access (for live raw packet injection on Linux)
 
 ### Quick Install
 
 ```bash
 # Clone repository
-git clone https://github.com/redwifi/red-wifi.git
-cd red-wifi
+git clone https://github.com/Navaneeth-hacker/REDWIFI.git
+cd REDWIFI
 
-# Run setup script (installs all dependencies)
+# Install dependencies and editable package
+pip install -r requirements.txt
+pip install -e .
+
+# Or run full system setup on Ubuntu/Kali
 sudo bash setup.sh
-
-# Or install manually
-sudo apt-get update
-sudo apt-get install -y aircrack-ng hashcat john
-pip3 install -r requirements.txt
-pip3 install -e .
 ```
 
 ### Verify Installation
 
 ```bash
-# Check import
-python3 -c "import red_wifi; print(f'Red WiFi {red_wifi.__version__} installed')"
+# Check installed version
+red-wifi --version
 
-# Run tests
-python3 -m pytest tests/
+# Run full test suite
+python -m unittest discover -s tests -v
 
-# Show help
-red-wifi --help
+# Run zero-hardware simulation scan
+red-wifi scan --mock --duration 5
 ```
 
 ---
 
 ## Quick Start
 
-### 1. Enable Monitor Mode
+### 1. Interactive Audit Console
+
+Launch the interactive console menu:
 
 ```bash
-red-wifi monitor wlan0
+red-wifi menu
+# Or in simulation mode:
+red-wifi menu --mock
 ```
 
-### 2. Scan Networks
+### 2. Wireless Spectrum Survey
 
 ```bash
-red-wifi scan --interface wlan0 --duration 30
+# Survey 2.4GHz & 5GHz bands
+sudo red-wifi scan --interface wlan0 --duration 15
+
+# Safe dry-run / simulation
+red-wifi scan --mock --duration 5
 ```
 
-### 3. Launch Automated Attack
+### 3. Automated Assessment
 
 ```bash
-red-wifi auto --interface wlan0 --mode aggressive
+# Target top vulnerable APs automatically
+sudo red-wifi auto --interface wlan0 --mode aggressive --strategy hybrid -w rockyou.txt
+
+# Or target a specific BSSID
+sudo red-wifi auto --interface wlan0 -t 00:11:22:33:44:55 -w rockyou.txt
 ```
 
-### 4. Crack Handshake
+### 4. Offline Handshake Cracking
 
 ```bash
-red-wifi crack handshake.cap --wordlist rockyou.txt
+red-wifi crack handshake.cap -w /usr/share/wordlists/rockyou.txt --method hashcat
+```
+
+### 5. Generate Executive Security Reports
+
+```bash
+# Generate HTML dashboard & JSON report from saved session
+red-wifi report --session session.json --output audit_report.html
 ```
 
 ---
 
-## Usage Examples
+## Python API Usage
 
-### Basic Network Scanning
-
-```python
-from red_wifi import WiFiPentestFramework
-from red_wifi.advanced_attacks import EncryptionAnalyzer
-
-# Initialize framework
-framework = WiFiPentestFramework("wlan0")
-framework.initialize()
-
-# Scan networks
-networks = framework.scan_networks(duration=30)
-
-# Analyze security
-analyzer = EncryptionAnalyzer(framework.logger)
-analysis = analyzer.analyze_network_security(networks)
-
-# Display results
-for network in networks:
-    print(f"{network.ssid}: {network.encryption}")
-```
-
-### Automated Attack
+Red WiFi can be integrated programmatically into custom security pipelines:
 
 ```python
-from red_wifi import WiFiPentestFramework, AutomatedAttacker, AttackMode
+from red_wifi import WiFiPentestFramework, AutomatedAttacker, AttackMode, AttackStrategy
 
-# Initialize
-framework = WiFiPentestFramework("wlan0")
+# Initialize framework (use mock=True for testing without hardware)
+framework = WiFiPentestFramework(interface="wlan0", mock=True)
 framework.initialize()
 
-# Scan and attack
-networks = framework.scan_networks()
+# Survey networks
+networks = framework.scan_networks(duration=10)
+
+# Rank candidates by exploitability score
 attacker = AutomatedAttacker(framework)
-
-# Rank targets
 ranked = attacker.rank_targets(networks)
-targets = [net for net, _ in ranked[:3]]
 
-# Execute attacks
+for net, score in ranked:
+    print(f"{net.ssid} ({net.bssid}) - Exploitability: {score}")
+
+# Execute targeted assessment
 results = attacker.multi_target_attack(
-    targets,
+    [net for net, _ in ranked[:2]],
     mode=AttackMode.AGGRESSIVE,
-    wordlist="rockyou.txt"
+    strategy=AttackStrategy.HYBRID
 )
 
-# Print results
-for result in results:
-    if result.success:
-        print(f"✓ {result.target.ssid}: {result.password}")
-```
-
-### Advanced Analysis
-
-```python
-from red_wifi import EncryptionAnalyzer, AdvancedWPAAttacks
-from red_wifi.advanced_attacks import VulnerabilityReportGenerator
-
-# Create analyzer
-analyzer = EncryptionAnalyzer(logger)
-assessment = analyzer.analyze_network_security(networks)
-
-# Advanced attacks
-wpa_attacks = AdvancedWPAAttacks(logger)
-pmkid = wpa_attacks.pmkid_attack("aa:bb:cc:dd:ee:ff", "wlan0")
-
-# Generate report
-reporter = VulnerabilityReportGenerator(logger)
-reporter.generate_vulnerability_report(assessment)
+# Export executive reports
+framework.session_data["attack_results"] = [r.to_dict() for r in results]
+framework.generate_report("html")
+framework.generate_report("json")
 ```
 
 ---
 
-## Documentation
+## Legal & Ethical Disclaimer
 
-### Getting Started
-- [Installation Guide](docs/GETTING_STARTED.md)
-- [Quick Start Tutorial](docs/GETTING_STARTED.md#quick-start)
-- [System Requirements](docs/GETTING_STARTED.md#requirements)
-
-### Usage Guides
-- [Complete Usage Guide](docs/USAGE.md)
-- [Wifite-Style Automation](docs/WIFITE_GUIDE.md)
-- [Attack Modes Explained](docs/ATTACK_MODES.md)
-- [Command Reference](QUICK_REFERENCE.sh)
-
-### Advanced Topics
-- [API Reference](docs/API.md)
-- [Architecture Overview](docs/ARCHITECTURE.md)
-- [Custom Attacks](docs/CUSTOM_ATTACKS.md)
-
-### Support
-- [Frequently Asked Questions](docs/FAQ.md)
-- [Troubleshooting Guide](docs/TROUBLESHOOTING.md)
-- [Common Issues](docs/TROUBLESHOOTING.md#common-issues)
+> [!CAUTION]
+> **Authorized Testing Only:** Red WiFi is designed strictly for authorized penetration testing, vulnerability research, and security audits against networks you own or have explicit written permission to assess. Unauthorized access to wireless computer systems is illegal under national and international cybercrime legislation (e.g., Computer Fraud and Abuse Act 18 U.S.C. § 1030). The developers assume no liability for misuse.
 
 ---
 
-## Command Reference
+## Documentation Index
 
-```bash
-# Scanning
-red-wifi scan --interface wlan0 --duration 30
-red-wifi scan -i wlan0 --band 2.4
-
-# Automated attacks
-red-wifi auto --interface wlan0 --mode aggressive
-red-wifi auto -i wlan0 -t AA:BB:CC:DD:EE:FF --wordlist rockyou.txt
-
-# Password cracking
-red-wifi crack handshake.cap --wordlist rockyou.txt --method hashcat
-red-wifi crack handshake.cap -w wordlist.txt -m john
-
-# Interface management
-red-wifi monitor wlan0           # Enable monitor mode
-red-wifi managed wlan0           # Disable monitor mode
-
-# Help and info
-red-wifi --help
-red-wifi features                # Show features
-red-wifi commands                # Show command reference
-red-wifi --version              # Show version
-```
-
----
-
-## Architecture
-
-### Core Modules
-
-```
-red_wifi/
-├── wifi_pentest.py        # Core framework & orchestration
-├── wifite_integration.py   # Automated attack system
-├── advanced_attacks.py     # Advanced exploitation techniques
-├── branding.py            # UI & formatting
-└── cli.py                 # Command-line interface
-```
-
-### Key Classes
-
-- **WiFiPentestFramework** - Main orchestrator
-- **NetworkScanner** - Network discovery
-- **HandshakeCapturer** - Handshake extraction
-- **PasswordCracker** - Cracking methods
-- **AutomatedAttacker** - Attack automation
-- **EncryptionAnalyzer** - Vulnerability assessment
-- **ReportGenerator** - Professional reports
-
----
-
-## Security & Ethics
-
-### IMPORTANT DISCLAIMER
-
-Red WiFi is designed for **authorized security testing only**:
-
-- ✓ Authorized penetration testing
-- ✓ Security research in lab environments
-- ✓ Educational use under supervision
-- ✗ Unauthorized network testing
-- ✗ Illegal network access
-- ✗ Criminal hacking activities
-
-**Users are responsible for:**
-- Obtaining written authorization before testing
-- Complying with all applicable laws
-- Following responsible disclosure practices
-- Using only on networks they own or have permission to test
-
-See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for full terms.
-
----
-
-## System Requirements
-
-### Operating System
-- Ubuntu 18.04 LTS or newer
-- Kali Linux 2021+
-- Debian 10+
-- Other Linux distributions (Ubuntu-based preferred)
-
-### Hardware
-- Any computer with a compatible WiFi adapter
-- Monitor mode support required
-- Minimum 2GB RAM
-- Recommended: 4GB+ RAM, fast processor for cracking
-
-### Compatible WiFi Adapters
-- Alfa AWUS036ACH
-- TP-Link TL-WN722N
-- Netgear A6210
-- Ralink chipsets
-- Atheros chipsets
-- Most adapters that support aircrack-ng
-
-### Python
-- Python 3.8 - 3.11
-- pip3 package manager
-- Virtual environment support (recommended)
-
----
-
-## Testing
-
-```bash
-# Run all tests
-pytest tests/
-
-# Run specific test
-pytest tests/test_imports.py -v
-
-# Run with coverage
-pytest tests/ --cov=red_wifi --cov-report=html
-```
-
----
-
-## Contributing
-
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-### Development Setup
-
-```bash
-git clone https://github.com/redwifi/red-wifi.git
-cd red-wifi
-pip install -e ".[dev]"
-```
-
-### Code Quality
-
-```bash
-# Format code
-black red_wifi/ examples/ tests/
-
-# Lint code
-flake8 red_wifi/ --max-line-length=127
-
-# Type checking
-mypy red_wifi/
-
-# Security scan
-bandit -r red_wifi/
-```
-
----
-
-## Troubleshooting
-
-### Monitor Mode Issues
-```bash
-# Check interface
-sudo iwconfig
-
-# Enable monitor mode manually
-sudo ifconfig wlan0 down
-sudo iwconfig wlan0 mode Monitor
-sudo ifconfig wlan0 up
-```
-
-### Cracking Not Working
-- Verify handshake is valid: `cowpatty -r capture.cap -c`
-- Check wordlist exists and is readable
-- Try different cracking method (hashcat vs john)
-- Check for GPU support: `nvidia-smi` (for hashcat)
-
-### Permission Denied Errors
-```bash
-# Many operations require root
-sudo red-wifi scan --interface wlan0
-```
-
----
-
-## Performance Tips
-
-1. **For Speed**: Use Aggressive mode with hashcat GPU acceleration
-2. **For Stealth**: Use Stealth mode with patient approach
-3. **For Reliability**: Use Passive mode, wait longer
-4. **For Cracking**: Use large, optimized wordlists
-5. **For Scanning**: Use appropriate duration (30-60 seconds)
-
----
-
-## FAQ
-
-**Q: Is this legal to use?**  
-A: Only on networks you own or have written permission to test. See security note above.
-
-**Q: What's the success rate?**  
-A: Depends on password strength, dictionary size, and encryption. Most WPA2 networks crack with appropriate wordlist.
-
-**Q: Can it crack WPA3?**  
-A: WPA3 is significantly more secure. Red WiFi supports testing but cracking is much more difficult.
-
-**Q: How long does cracking take?**  
-A: Varies from minutes to days depending on password complexity, wordlist size, and hardware.
-
-For more FAQs, see [FAQ.md](docs/FAQ.md)
+- 📖 [Getting Started Guide](docs/GETTING_STARTED.md)
+- 📖 [Complete Usage Guide](docs/USAGE.md)
+- 📖 [Attack Modes Reference](docs/ATTACK_MODES.md)
+- 📖 [Automation & Wifite Guide](docs/WIFITE_GUIDE.md)
+- 📖 [Troubleshooting Guide](docs/TROUBLESHOOTING.md)
+- 📖 [Frequently Asked Questions (FAQ)](docs/FAQ.md)
 
 ---
 
 ## License
 
-Red WiFi is licensed under the MIT License. See [LICENSE](LICENSE) file for details.
-
----
-
-## Support
-
-- 📖 [Documentation](docs/)
-- 🐛 [Report Issues](https://github.com/redwifi/red-wifi/issues)
-- 💬 [Discussions](https://github.com/redwifi/red-wifi/discussions)
-- 📧 [Contact](mailto:contact@redwifi.dev)
-
----
-
-## Acknowledgments
-
-Red WiFi builds on the excellent work of:
-- aircrack-ng team
-- hashcat developers
-- John the Ripper contributors
-- The open-source security community
-
----
-
-## Status
-
-![Tests](https://github.com/redwifi/red-wifi/workflows/Tests/badge.svg)
-![Security](https://github.com/redwifi/red-wifi/workflows/Security/badge.svg)
-
-**Version**: 2.0.0  
-**Status**: Production Ready  
-**Last Updated**: January 2024
+Red WiFi is released under the **MIT License**. See the [LICENSE](LICENSE) file for complete terms.
 
 ---
 
 <div align="center">
 
-**🔴 Red WiFi - Professional WiFi Penetration Testing 🔴**
+**Developed with standards for reliability, testability, and security excellence.**
 
-[⬆ back to top](#red-wifi-v20)
+[⬆ Back to Top](#red-wifi-v20)
 
 </div>

@@ -4,6 +4,12 @@ Provides ASCII art, logos, and professional branding elements.
 """
 
 # Color Constants
+try:
+    import colorama
+    colorama.init(autoreset=True)
+except Exception:
+    pass
+
 RED = '\033[91m'
 GREEN = '\033[92m'
 YELLOW = '\033[93m'
@@ -13,6 +19,20 @@ CYAN = '\033[96m'
 WHITE = '\033[97m'
 BOLD = '\033[1m'
 RESET = '\033[0m'
+
+
+class Colors:
+    """Color utility class for console output."""
+    RED = RED
+    GREEN = GREEN
+    YELLOW = YELLOW
+    BLUE = BLUE
+    MAGENTA = MAGENTA
+    CYAN = CYAN
+    WHITE = WHITE
+    BOLD = BOLD
+    RESET = RESET
+
 
 
 def print_banner():
