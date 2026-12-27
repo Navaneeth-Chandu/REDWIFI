@@ -123,6 +123,10 @@ Stealth   (20-30 min)   → Low-frequency evasive testing
 git clone https://github.com/Navaneeth-hacker/REDWIFI.git
 cd REDWIFI
 
+# Create a virtual environment (recommended on Ubuntu 24.04+ / Debian 12+ / Kali)
+python3 -m venv .venv
+source .venv/bin/activate
+
 # Install dependencies and editable package
 pip install -r requirements.txt
 pip install -e .
@@ -138,7 +142,7 @@ sudo bash setup.sh
 red-wifi --version
 
 # Run full test suite
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 
 # Run zero-hardware simulation scan
 red-wifi scan --mock --duration 5
